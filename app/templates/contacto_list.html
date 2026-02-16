@@ -1,0 +1,47 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<div class="container">
+    <div class="row mt-4">
+        <h1>
+            All contact
+        </h1>
+        <form method="get" class="row">
+            <div class="col-8">
+                <input type="text" name="pesquisar" class="form-control">
+            </div>
+            <div class="col-4">
+                <button type="submit" class="btn btn-primary col-3">Pesquisar</button>
+            </div>
+        </form>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-Mail</th>
+                <th>Respondido?</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in context['dados'] %}
+            <tr>
+                <td>{{i.nome}}</td>
+                <td>{{i.email}}</td>
+
+                {% if i.respondido == 0%}
+                <td>Nao</td>
+                {%else%}
+                <td>Sim</td>
+                {%endif%}
+                <td><a href="{{url_for('contactoId', id=i.id)}}"><img
+                            src="{{url_for('static', filename='/img/kali3.png')}}" alt="img" style="width: 20px;"></a>
+                </td>
+            </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

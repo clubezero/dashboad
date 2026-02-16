@@ -1,0 +1,21 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+{% include 'nav.html'%}
+<h1>Novo Post</h1>
+
+<form method="post" class="row mt-4 p-4 rounde border shadow" enctype="multipart/form-data">
+    {{form.csrf_token}}
+
+    {{form.mensagem.label()}}
+    {{form.mensagem(class="form-control")}}
+
+    {{form.imagem.label()}}
+    {{form.imagem(class="form-control")}}
+
+    {{form.btn(class="btn btn-primary mt-3")}}
+
+</form>
+
+{% endblock %}

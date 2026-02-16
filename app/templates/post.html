@@ -1,0 +1,44 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+{% include 'nav.html'%}
+
+<div class="container">
+    <div class="row mt-4">
+        <h1>Post</h1>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="col-12 p-4 border rounded shadow">
+                {{post.mensagem}}
+                <hr>
+                <img src="{{url_for('static', filename='data/post/{}'.format(post.imagem))}}" style="max-width: 300px;">
+            </div>
+        </div>
+        <div class="col-12 mt-3">
+            <form method="post" class="row mt-4 p-4 rounde border shadow">
+                {{form.csrf_token}}
+
+                {{form.comentario.label()}}
+                {{form.comentario(class="form-control")}}
+
+                {{form.btn(class="btn btn-primary mt-3")}}
+
+            </form>
+        </div>
+    </div>
+    <hr>
+    <div class="col-12">
+        {%for i in post.comentario%}
+        <p>
+            <b>Usuario: {{i.user.nome}} {{i.user.sobrenome}}</b><br>
+            {{i.comentario}}
+            <hr>
+
+        </p>
+        {%endfor%}
+    </div>
+</div>
+
+{% endblock %}

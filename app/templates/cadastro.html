@@ -1,0 +1,29 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+{% include 'nav.html'%}
+
+<form method="post" class="row mt-4 p-4 rounde border shadow">
+    {{form.csrf_token}}
+
+    {{form.nome.label()}}
+    {{form.nome(class="form-control")}}
+
+    {{form.sobrenome.label()}}
+    {{form.sobrenome(class="form-control")}}
+
+    {{form.email.label()}}
+    {{form.email(class="form-control")}}
+
+    {{form.senha.label()}}
+    {{form.senha(class="form-control")}}
+
+    {{form.conf_senha.label()}}
+    {{form.conf_senha(class="form-control")}}
+
+    {{form.btn(class="btn btn-primary mt-3")}}
+
+</form>
+
+{% endblock %}

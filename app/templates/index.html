@@ -1,0 +1,33 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+{% include 'nav.html'%}
+<hr>
+
+{% if current_user.is_authenticated %}
+<span class="btn btn-primary">{{current_user.nome}} {{current_user.sobrenome}}</span>
+<a href="{{url_for('logout')}}" class="btn btn-danger">Sair</a>
+
+{% else %}
+<p></p>
+{% endif %}
+
+<div>
+    <form method="post" class="row mt-4 p-4 rounde border shadow">
+        {{form.csrf_token}}
+
+
+        {{form.email.label()}}
+        {{form.email(class="form-control")}}
+
+        {{form.senha.label()}}
+        {{form.senha(class="form-control")}}
+
+
+        {{form.btn(class="btn btn-primary mt-3")}}
+        <a href="{{url_for('cadastrar')}}" class="mt-3">Nao tem uma conta?</a>
+    </form>
+</div>
+
+{% endblock %}

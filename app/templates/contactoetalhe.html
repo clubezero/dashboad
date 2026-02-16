@@ -1,0 +1,27 @@
+{% extends 'base.html'%}
+{%block content%}
+
+<div class="contaiver">
+    {%include 'nav.html'%}
+    <div class="row mt-4">
+        <h1>Detalhes</h1>
+
+        <div class="col-md-6 mt-4">
+            <input type="text" value="{{obj.nome}}" class="form-control bg-secondary text-white" readonly>
+        </div>
+        <div class="col-md-6 mt-4">
+            <input type="text" value="{{obj.email}}" class="form-control bg-secondary text-white" readonly>
+        </div>
+        <div class="col-12 mt-4">
+            <input type="text" value="{{obj.assunto}}" class="form-control bg-secondary text-white" readonly>
+        </div>
+        <div class="col-12 mt-4">
+            <textarea type="text" rows="10"
+                class="form-control bg-secondary text-white> readonly">{{obj.mensagem}}</textarea>
+        </div>
+    </div>
+</div>
+
+
+
+{%endblock%}

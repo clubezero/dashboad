@@ -1,0 +1,30 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<div class="container">
+    <div class="row mt-4">
+        <h1>
+            All Posts
+        </h1>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Post</th>
+                <th>User</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in post %}
+            <tr>
+                <td>{{i.msg_resumo()}}</td>
+                <td>{{i.user.nome}}</td>
+                <td><a href="{{url_for('PostDetail', id=i.id)}}">Detalhes</a></td>
+            </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
